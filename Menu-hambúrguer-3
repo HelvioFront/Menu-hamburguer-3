@@ -1,0 +1,85 @@
+Ui-components-css · css
+
+
+/* UI Components & Grid System CSS */
+}
+
+
+/* BADGES / TAGS */
+.badge {
+  display: inline-flex;
+  padding: 5px 12px;
+  border-radius: 50px;
+  background: #eee;
+  cursor: pointer;
+  transition: background var(--duration-fast);
+}
+.badge.active {
+  background: #000;
+  color: #fff;
+}
+
+
+/* TOAST */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+}
+.toast {
+  background: #333;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: var(--radius-base);
+  box-shadow: var(--shadow-base);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity var(--duration-fast), transform var(--duration-fast);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9998;
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+.modal-overlay.show { opacity: 1; }
+.modal-box {
+  background: #fff;
+  padding: 30px;
+  border-radius: var(--radius-base);
+  box-shadow: var(--shadow-base);
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow: auto;
+  transform: translateY(-20px);
+  transition: transform var(--duration-normal);
+}
+.modal-overlay.show .modal-box { transform: translateY(0); }
+
+
+/* FORMS */
+.input-error {
+  border-color: red !important;
+}
+.error-message {
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
